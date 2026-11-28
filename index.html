@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Lost & Found Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Campus Lost & Found Portal</h1>
+      <p>Report lost belongings or help return found items across campus</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Report Form Section -->
+    <section class="card form-section">
+      <h2>Report an Item</h2>
+      <form id="itemForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="type">Report Type *</label>
+            <select id="type" required>
+              <option value="Lost">I Lost an Item</option>
+              <option value="Found">I Found an Item</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="title">Item Name *</label>
+            <input type="text" id="title" placeholder="e.g., Blue Dell Laptop, Student ID" required />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" required>
+              <option value="Electronics">Electronics</option>
+              <option value="ID Card / Documents">ID Card / Documents</option>
+              <option value="Books / Stationery">Books / Stationery</option>
+              <option value="Keys / Wallets">Keys / Wallets</option>
+              <option value="Clothing / Accessories">Clothing / Accessories</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Campus Location *</label>
+            <input type="text" id="location" placeholder="e.g., Central Library 2nd Floor, Canteen" required />
+          </div>
+
+          <div class="form-group">
+            <label for="date">Date Lost/Found *</label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="contactName">Your Name *</label>
+            <input type="text" id="contactName" placeholder="e.g., Rahul Sharma" required />
+          </div>
+
+          <div class="form-group">
+            <label for="contactInfo">Phone / Email *</label>
+            <input type="text" id="contactInfo" placeholder="e.g., 9876543210 or rahul@college.edu" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Item Description *</label>
+          <textarea id="description" rows="3" placeholder="Color, brand, unique marks, or instructions to claim..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Report</button>
+      </form>
+    </section>
+
+    <!-- Search & Filter Section -->
+    <section class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Search by item name, location, or keyword..." />
+      <select id="filterType">
+        <option value="All">All Reports (Lost & Found)</option>
+        <option value="Lost">Lost Only</option>
+        <option value="Found">Found Only</option>
+      </select>
+      <select id="filterStatus">
+        <option value="All">All Statuses</option>
+        <option value="Open">Open</option>
+        <option value="Claimed">Claimed</option>
+      </select>
+    </section>
+
+    <!-- Items Display Grid -->
+    <section>
+      <h2>Recent Campus Reports</h2>
+      <div id="itemsContainer" class="items-grid">
+        <!-- Dynamic cards load here -->
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
